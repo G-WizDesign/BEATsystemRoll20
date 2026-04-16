@@ -117,10 +117,7 @@
         </label>
         <label>
           <span>Defeated (2+ Foundations At d4)</span>
-          <select name="attr_defeated" disabled>
-            <option value="0" selected>No</option>
-            <option value="1">Yes</option>
-          </select>
+          <input type="text" name="attr_defeated" value="No" readonly />
         </label>
       </div>
 
@@ -136,7 +133,7 @@
             <span>Relevant Motivation (+1 pip)</span>
           </label>
           <label>
-            <span>Relevant Resources (pip dice)</span>
+            <span>Relevant Resources (total pip dice)</span>
             <input type="number" name="attr_roll_resource_pip_dice" value="0" min="0" />
           </label>
           <label>
@@ -157,28 +154,28 @@
           <button
             type="roll"
             name="roll_battle_action"
-            value="&{template:default} {{name=Battle Action}} {{Foundation=d@{battle} (exploding)}} {{Roll=[[1d@{battle}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Rules=Ignore all dice showing 1 when reading outcome. Doubles generate experience. Count each 1 as Composure or Weariness consequence. Pip dice showing 4+ may be spent after roll.}}"
+            value="/roll 1d@{battle}! @{pip_pool}d6 Battle Action - Count all dice except 1s"
           >
             Roll Battle
           </button>
           <button
             type="roll"
             name="roll_move_action"
-            value="&{template:default} {{name=Move Action}} {{Foundation=d@{move} (exploding)}} {{Roll=[[1d@{move}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Rules=Ignore all dice showing 1 when reading outcome. Doubles generate experience. Count each 1 as Composure or Weariness consequence. Pip dice showing 4+ may be spent after roll.}}"
+            value="/roll 1d@{move}! @{pip_pool}d6 Move Action - Count all dice except 1s"
           >
             Roll Move
           </button>
           <button
             type="roll"
             name="roll_communicate_action"
-            value="&{template:default} {{name=Communicate Action}} {{Foundation=d@{communicate} (exploding)}} {{Roll=[[1d@{communicate}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Rules=Ignore all dice showing 1 when reading outcome. Doubles generate experience. Count each 1 as Composure or Weariness consequence. Pip dice showing 4+ may be spent after roll.}}"
+            value="/roll 1d@{communicate}! @{pip_pool}d6 Communicate Action - Count all dice except 1s"
           >
             Roll Communicate
           </button>
           <button
             type="roll"
             name="roll_think_action"
-            value="&{template:default} {{name=Think Action}} {{Foundation=d@{think} (exploding)}} {{Roll=[[1d@{think}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Rules=Ignore all dice showing 1 when reading outcome. Doubles generate experience. Count each 1 as Composure or Weariness consequence. Pip dice showing 4+ may be spent after roll.}}"
+            value="/roll 1d@{think}! @{pip_pool}d6 Think Action - Count all dice except 1s"
           >
             Roll Think
           </button>
@@ -188,21 +185,21 @@
           <button
             type="roll"
             name="roll_harm_check"
-            value="&{template:default} {{name=Harm Check (Optional)}} {{Foundation=d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}} (exploding)}} {{Roll=[[1d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Reference=Harm Max @{harm_max}}} {{Rules=Optional direct check. Ignore all dice showing 1 when reading outcome. Doubles generate experience.}}"
+            value="/roll 1d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}}! @{pip_pool}d6 Harm Check vs @{harm_max} - Count all dice except 1s"
           >
             Optional Harm Check
           </button>
           <button
             type="roll"
             name="roll_weariness_check"
-            value="&{template:default} {{name=Weariness Check (Optional)}} {{Foundation=d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}} (exploding)}} {{Roll=[[1d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Reference=Weariness @{weariness}}} {{Rules=Optional direct check. Ignore all dice showing 1 when reading outcome. Doubles generate experience.}}"
+            value="/roll 1d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}}! @{pip_pool}d6 Weariness Check vs @{weariness} - Count all dice except 1s"
           >
             Optional Weariness Check
           </button>
           <button
             type="roll"
             name="roll_composure_check"
-            value="&{template:default} {{name=Composure Check (Optional)}} {{Foundation=d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}} (exploding)}} {{Roll=[[1d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Reference=Composure @{composure}}} {{Rules=Optional direct check. Ignore all dice showing 1 when reading outcome. Doubles generate experience.}}"
+            value="/roll 1d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}}! @{pip_pool}d6 Composure Check vs @{composure} - Count all dice except 1s"
           >
             Optional Composure Check
           </button>
@@ -215,11 +212,7 @@
       <fieldset class="repeating_advantages">
         <label>
           <span>Advantage</span>
-          <input type="text" name="attr_title" />
-        </label>
-        <label>
-          <span>Notes</span>
-          <textarea name="attr_notes"></textarea>
+          <input type="text" name="attr_title" placeholder="Advantage name" />
         </label>
       </fieldset>
     </section>
@@ -229,35 +222,45 @@
       <fieldset class="repeating_motivations">
         <label>
           <span>Motivation</span>
-          <input type="text" name="attr_title" />
-        </label>
-        <label>
-          <span>Notes</span>
-          <textarea name="attr_notes"></textarea>
+          <input type="text" name="attr_title" placeholder="Motivation name" />
         </label>
       </fieldset>
     </section>
 
     <section class="sheet-card">
       <h2>General Resources</h2>
-      <div class="sheet-grid sheet-grid-3">
+      <h3>Foundation Resources</h3>
+      <div class="sheet-grid sheet-grid-2">
         <label>
-          <span>Resource 1</span>
-          <input type="number" name="attr_general_resource_1" value="0" />
+          <span>Foundation Resource 1</span>
+          <input type="text" name="attr_foundation_resource_1_name" placeholder="Resource name" />
         </label>
         <label>
-          <span>Resource 2</span>
-          <input type="number" name="attr_general_resource_2" value="0" />
+          <span>Pip Dice</span>
+          <input type="number" name="attr_foundation_resource_1_pips" min="0" value="1" />
         </label>
         <label>
-          <span>Resource 3</span>
-          <input type="number" name="attr_general_resource_3" value="0" />
+          <span>Foundation Resource 2</span>
+          <input type="text" name="attr_foundation_resource_2_name" placeholder="Resource name" />
+        </label>
+        <label>
+          <span>Pip Dice</span>
+          <input type="number" name="attr_foundation_resource_2_pips" min="0" value="1" />
         </label>
       </div>
-      <label class="sheet-bonus-readout">
-        <span>Shared Foundation Bonus</span>
-        <input type="number" name="attr_general_resource_bonus" value="2" readonly />
-      </label>
+      <h3>Resources</h3>
+      <fieldset class="repeating_resources">
+        <div class="sheet-grid sheet-grid-2">
+          <label>
+            <span>Resource Name</span>
+            <input type="text" name="attr_name" placeholder="Resource name" />
+          </label>
+          <label>
+            <span>Pip Dice</span>
+            <input type="number" name="attr_pips" min="0" value="1" />
+          </label>
+        </div>
+      </fieldset>
     </section>
 
     <section class="sheet-card">
@@ -279,11 +282,7 @@
       <fieldset class="repeating_limitations">
         <label>
           <span>Limitation</span>
-          <input type="text" name="attr_title" />
-        </label>
-        <label>
-          <span>Notes</span>
-          <textarea name="attr_notes"></textarea>
+          <input type="text" name="attr_title" placeholder="Limitation name" />
         </label>
       </fieldset>
     </section>
@@ -304,7 +303,11 @@
           <input type="number" name="attr_composure" value="0" readonly />
         </label>
       </div>
-      <div class="sheet-grid sheet-grid-2">
+      <div class="sheet-grid sheet-grid-3">
+        <label>
+          <span>Harm Modifier</span>
+          <input type="number" name="attr_harm_mod" value="0" />
+        </label>
         <label>
           <span>Weariness Modifier</span>
           <input type="number" name="attr_weariness_mod" value="0" />
@@ -335,3 +338,341 @@
     </section>
   </main>
 </div>
+
+<script type="text/worker">
+
+// Phase 2 data-model contract for BEATsystem Roll20 sheet.
+// Naming convention: snake_case for fixed attributes and repeating field names.
+
+const FOUNDATION_DIE_SIZES = [4, 6, 8, 10, 12, 20];
+const FOUNDATION_DIE_RANK = {
+  4: 0,
+  6: 1,
+  8: 2,
+  10: 3,
+  12: 4,
+  20: 5
+};
+
+const ATTR = {
+  // Identity and setup
+  sheet_version: "sheet_version",
+  defaults_seeded: "defaults_seeded",
+  origin: "origin",
+  age: "age",
+  details_name: "details_name",
+  details_build: "details_build",
+  details_features: "details_features",
+
+  // Foundations
+  battle_start: "battle_start",
+  move_start: "move_start",
+  communicate_start: "communicate_start",
+  think_start: "think_start",
+  battle: "battle",
+  move: "move",
+  communicate: "communicate",
+  think: "think",
+
+  // Foundation state
+  foundation_d4_count: "foundation_d4_count",
+  defeated: "defeated",
+
+  // Derived and modifiers
+  harm_max: "harm_max",
+  weariness: "weariness",
+  composure: "composure",
+  harm_mod: "harm_mod",
+  weariness_mod: "weariness_mod",
+  composure_mod: "composure_mod",
+
+  // Foundation resources (user-editable)
+  foundation_resource_1_name: "foundation_resource_1_name",
+  foundation_resource_1_pips: "foundation_resource_1_pips",
+  foundation_resource_2_name: "foundation_resource_2_name",
+  foundation_resource_2_pips: "foundation_resource_2_pips",
+
+  // Roll assembly controls
+  roll_use_advantage: "roll_use_advantage",
+  roll_use_motivation: "roll_use_motivation",
+  roll_use_limitation: "roll_use_limitation",
+  roll_resource_pip_dice: "roll_resource_pip_dice",
+  roll_bonus_pip_dice: "roll_bonus_pip_dice",
+  pip_pool: "pip_pool"
+};
+
+const REPEATING = {
+  advantages: "repeating_advantages",
+  motivations: "repeating_motivations",
+  techniques: "repeating_techniques",
+  limitations: "repeating_limitations",
+  resources: "repeating_resources"
+};
+
+const REP_FIELDS = {
+  advantages: {
+    title: "title"
+  },
+  motivations: {
+    title: "title"
+  },
+  techniques: {
+    title: "title",
+    notes: "notes"
+  },
+  limitations: {
+    title: "title"
+  },
+  resources: {
+    name: "name",
+    pips: "pips"
+  }
+};
+
+function toInt(value, fallback = 0) {
+  const parsed = parseInt(value, 10);
+  return Number.isNaN(parsed) ? fallback : parsed;
+}
+
+function clampMinimum(value, minimum) {
+  return value < minimum ? minimum : value;
+}
+
+function normalizeFoundationDie(rawValue, fallback = 4) {
+  const parsed = toInt(rawValue, fallback);
+  return FOUNDATION_DIE_SIZES.includes(parsed) ? parsed : fallback;
+}
+
+function previousFoundationDie(value) {
+  const index = FOUNDATION_DIE_SIZES.indexOf(value);
+  if (index <= 0) {
+    return FOUNDATION_DIE_SIZES[0];
+  }
+  return FOUNDATION_DIE_SIZES[index - 1];
+}
+
+function lowerFoundationDie(a, b) {
+  const rankA = FOUNDATION_DIE_RANK[a];
+  const rankB = FOUNDATION_DIE_RANK[b];
+  return rankA <= rankB ? a : b;
+}
+
+function highestFoundationDie(values) {
+  return FOUNDATION_DIE_SIZES.reduce((current, candidate) => {
+    if (
+      candidate === values.battle ||
+      candidate === values.move ||
+      candidate === values.communicate ||
+      candidate === values.think
+    ) {
+      return FOUNDATION_DIE_RANK[candidate] > FOUNDATION_DIE_RANK[current] ? candidate : current;
+    }
+    return current;
+  }, 4);
+}
+
+function buildRepeatingRow(sectionName, rowId, fields, titleValue, pips = 0) {
+  const updates = {};
+  
+  if (fields.title) {
+    updates[`${sectionName}_${rowId}_${fields.title}`] = titleValue;
+  }
+  if (fields.name) {
+    updates[`${sectionName}_${rowId}_${fields.name}`] = titleValue;
+    updates[`${sectionName}_${rowId}_${fields.pips}`] = pips;
+  }
+  if (fields.notes) {
+    updates[`${sectionName}_${rowId}_${fields.notes}`] = "";
+  }
+  
+  return updates;
+}
+
+function seedRepeatingSection(sectionName, fields, desiredCount, titlePrefix) {
+  getSectionIDs(sectionName, (existingIds) => {
+    if (existingIds && existingIds.length > 0) {
+      return;
+    }
+
+    const updates = {};
+    for (let i = 1; i <= desiredCount; i += 1) {
+      const rowId = generateRowID();
+      const title = titlePrefix ? `${titlePrefix} ${i}` : "";
+      Object.assign(
+        updates,
+        buildRepeatingRow(sectionName, rowId, fields, title, 1) // Default 1 pip dice
+      );
+    }
+
+    setAttrs(updates);
+  });
+}
+
+function seedDefaultRepeatingRows() {
+  seedRepeatingSection(REPEATING.advantages, REP_FIELDS.advantages, 4, "Advantage");
+  seedRepeatingSection(REPEATING.motivations, REP_FIELDS.motivations, 3, "Motivation");
+  seedRepeatingSection(REPEATING.techniques, REP_FIELDS.techniques, 2, "Technique");
+  seedRepeatingSection(REPEATING.limitations, REP_FIELDS.limitations, 1, "Limitation");
+  seedRepeatingSection(REPEATING.resources, REP_FIELDS.resources, 3, "");
+}
+
+function initializeStartingFoundations() {
+  getAttrs(
+    [
+      ATTR.battle_start,
+      ATTR.move_start,
+      ATTR.communicate_start,
+      ATTR.think_start,
+      ATTR.battle,
+      ATTR.move,
+      ATTR.communicate,
+      ATTR.think
+    ],
+    (v) => {
+      const battleCurrent = normalizeFoundationDie(v[ATTR.battle], 4);
+      const moveCurrent = normalizeFoundationDie(v[ATTR.move], 4);
+      const communicateCurrent = normalizeFoundationDie(v[ATTR.communicate], 4);
+      const thinkCurrent = normalizeFoundationDie(v[ATTR.think], 4);
+
+      const battleStart = normalizeFoundationDie(v[ATTR.battle_start], battleCurrent);
+      const moveStart = normalizeFoundationDie(v[ATTR.move_start], moveCurrent);
+      const communicateStart = normalizeFoundationDie(v[ATTR.communicate_start], communicateCurrent);
+      const thinkStart = normalizeFoundationDie(v[ATTR.think_start], thinkCurrent);
+
+      setAttrs({
+        [ATTR.battle_start]: battleStart,
+        [ATTR.move_start]: moveStart,
+        [ATTR.communicate_start]: communicateStart,
+        [ATTR.think_start]: thinkStart,
+        [ATTR.battle]: battleCurrent,
+        [ATTR.move]: moveCurrent,
+        [ATTR.communicate]: communicateCurrent,
+        [ATTR.think]: thinkCurrent
+      });
+    }
+  );
+}
+
+function recalculateFoundationState() {
+  getAttrs([ATTR.battle, ATTR.move, ATTR.communicate, ATTR.think], (v) => {
+    const battle = normalizeFoundationDie(v[ATTR.battle], 4);
+    const move = normalizeFoundationDie(v[ATTR.move], 4);
+    const communicate = normalizeFoundationDie(v[ATTR.communicate], 4);
+    const think = normalizeFoundationDie(v[ATTR.think], 4);
+
+    const d4Count = [battle, move, communicate, think].filter((die) => die === 4).length;
+    const defeatedText = d4Count >= 2 ? "Yes" : "No";
+
+    setAttrs({
+      [ATTR.foundation_d4_count]: d4Count,
+      [ATTR.defeated]: defeatedText
+    });
+  });
+}
+
+function downgradeFoundation(attrName) {
+  getAttrs([attrName], (v) => {
+    const currentDie = normalizeFoundationDie(v[attrName], 4);
+    const nextDie = previousFoundationDie(currentDie);
+    setAttrs({ [attrName]: nextDie });
+  });
+}
+
+function recalculatePipPool() {
+  getAttrs(
+    [
+      ATTR.roll_use_advantage,
+      ATTR.roll_use_motivation,
+      ATTR.roll_use_limitation,
+      ATTR.roll_resource_pip_dice,
+      ATTR.roll_bonus_pip_dice
+    ],
+    (v) => {
+      const useAdvantage = toInt(v[ATTR.roll_use_advantage], 0) > 0 ? 1 : 0;
+      const useMotivation = toInt(v[ATTR.roll_use_motivation], 0) > 0 ? 1 : 0;
+      const useLimitation = toInt(v[ATTR.roll_use_limitation], 0) > 0 ? 1 : 0;
+      const resourcePips = clampMinimum(toInt(v[ATTR.roll_resource_pip_dice], 0), 0);
+      const bonusPips = clampMinimum(toInt(v[ATTR.roll_bonus_pip_dice], 0), 0);
+
+      const pipPool = clampMinimum(
+        useAdvantage + useMotivation + resourcePips + bonusPips - useLimitation,
+        0
+      );
+
+      setAttrs({
+        [ATTR.pip_pool]: pipPool
+      });
+    }
+  );
+}
+
+function recalculateDerived() {
+  getAttrs(
+    [
+      ATTR.battle_start,
+      ATTR.move_start,
+      ATTR.communicate_start,
+      ATTR.think_start,
+      ATTR.harm_mod,
+      ATTR.weariness_mod,
+      ATTR.composure_mod
+    ],
+    (v) => {
+      const battle = normalizeFoundationDie(v[ATTR.battle_start], 4);
+      const move = normalizeFoundationDie(v[ATTR.move_start], 4);
+      const communicate = normalizeFoundationDie(v[ATTR.communicate_start], 4);
+      const think = normalizeFoundationDie(v[ATTR.think_start], 4);
+      const harmMod = toInt(v[ATTR.harm_mod], 0);
+      const wearinessMod = toInt(v[ATTR.weariness_mod], 0);
+      const composureMod = toInt(v[ATTR.composure_mod], 0);
+
+      const harmMax = battle + move + harmMod;
+      const baseWeariness = lowerFoundationDie(battle, move);
+      const baseComposure = lowerFoundationDie(communicate, think);
+
+      setAttrs({
+        [ATTR.harm_max]: harmMax,
+        [ATTR.weariness]: baseWeariness + wearinessMod,
+        [ATTR.composure]: baseComposure + composureMod
+      });
+    }
+  );
+}
+
+function registerSheetWorkers() {
+  // Seed repeating defaults once and run the first derivation pass.
+  on("sheet:opened", () => {
+    getAttrs([ATTR.defaults_seeded], (v) => {
+      if (v[ATTR.defaults_seeded] !== "1") {
+        seedDefaultRepeatingRows();
+        setAttrs({ [ATTR.defaults_seeded]: "1" });
+      }
+      initializeStartingFoundations();
+      recalculateDerived();
+      recalculatePipPool();
+      recalculateFoundationState();
+    });
+  });
+
+  // Mirrors DiceRoller interaction pattern: bounded values + recalc on dependency change.
+  on("change:battle_start change:move_start change:communicate_start change:think_start change:harm_mod change:weariness_mod change:composure_mod", recalculateDerived);
+
+  // Defeated state updates whenever current foundation values change.
+  on("change:battle change:move change:communicate change:think", recalculateFoundationState);
+
+  // Foundation downgrade action buttons.
+  on("clicked:decrease_battle", () => downgradeFoundation(ATTR.battle));
+  on("clicked:decrease_move", () => downgradeFoundation(ATTR.move));
+  on("clicked:decrease_communicate", () => downgradeFoundation(ATTR.communicate));
+  on("clicked:decrease_think", () => downgradeFoundation(ATTR.think));
+
+  // Roll assembly model: advantage/motivation/resources/limitation/bonus -> pip pool.
+  on(
+    "change:roll_use_advantage change:roll_use_motivation change:roll_use_limitation change:roll_resource_pip_dice change:roll_bonus_pip_dice",
+    recalculatePipPool
+  );
+}
+
+registerSheetWorkers();
+
+</script>

@@ -11,9 +11,9 @@ This document defines the architecture baseline, Stage 2 data-model contract, St
 
 ## Upload Order in Roll20 Sheet Editor
 
-1. Paste sheet.html into the HTML tab.
-2. Paste sheet.css into the CSS tab.
-3. Paste sheet.js into the Translation (or Sheet Worker) JS area used by your Roll20 setup.
+1. Add the sheet.js content inside `<script type="text/worker">` tags at the bottom of sheet.html.
+2. Paste the complete sheet.html (with embedded JS) into the HTML tab.
+3. Paste sheet.css into the CSS tab.
 4. Paste translation.json into the Translation JSON area.
 5. Save, then reopen a character sheet to trigger `sheet:opened` recalculation.
 
@@ -22,7 +22,7 @@ This document defines the architecture baseline, Stage 2 data-model contract, St
 - All fixed attributes use snake_case.
 - Foundation attrs: `battle`, `move`, `communicate`, `think`.
 - Derived attrs: `harm_max`, `weariness`, `composure`.
-- Modifier hooks: `weariness_mod`, `composure_mod`.
+- Modifier hooks: `harm_mod`, `weariness_mod`, `composure_mod`.
 - Shared resource bonus attr: `general_resource_bonus`.
 - General resource base attrs: `general_resource_1`, `general_resource_2`, `general_resource_3`.
 - Defaults seed marker attr: `defaults_seeded`.
@@ -48,7 +48,7 @@ Each repeating section uses these field names:
 
 ## Formula Baseline (Implemented)
 
-- Harm Max = battle + move
+- Harm Max = battle + move + harm_mod
 - Weariness = min(battle, move) + weariness_mod
 - Composure = min(communicate, think) + composure_mod
 - General Resources bonus = +2 when a highest foundation exists (all valid foundation states)
@@ -125,9 +125,9 @@ Use this checklist when validating in a Roll20 sandbox game.
 
 ### A. Upload + Initialization
 
-1. Paste HTML/CSS/JS/translation in the upload order above.
-2. Save and open a new character sheet.
-3. Confirm repeating defaults seed automatically:
+1. Paste HTML/CSS/JS/translation in the upload order above.  ✓
+2. Save and open a new character sheet.  ✓
+3. Confirm repeating defaults seed automatically:  ✓
 	- Advantages = 4 rows
 	- Motivations = 3 rows
 	- Techniques = 2 rows
@@ -135,27 +135,27 @@ Use this checklist when validating in a Roll20 sandbox game.
 
 ### B. Character Creation Quick Flow (Bottom-up)
 
-1. Fill Origin.
-2. Set Age.
-3. Set Starting and Current foundation dice.
-4. Add Advantages.
-5. Add Motivations.
-6. Set General Resources.
-7. Add Techniques.
-8. Add Limitations.
-9. Verify Derived Stats update.
-10. Fill Details (Name, Build, Features).
+1. Fill Origin. ✓
+2. Set Age. ✓
+3. Set Starting and Current foundation dice. ✓
+4. Add Advantages. ✓
+5. Add Motivations. ✓
+6. Set General Resources.  ✓
+7. Add Techniques. ✓
+8. Add Limitations. ✓
+9. Verify Derived Stats update. ✓
+10. Fill Details (Name, Build, Features). ✓
 
 ### C. Formula Verification
 
-1. Set Battle d10 and Move d6.
-2. Verify Harm Max = 16.
-3. Verify Weariness base = 6.
-4. Set Communicate d12 and Think d4.
-5. Verify Composure base = 4.
-6. Set Weariness Modifier to +2 and verify Weariness increases by 2.
-7. Set Composure Modifier to +1 and verify Composure increases by 1.
-8. Set any highest foundation to d20 and verify General Resource Bonus displays +2.
+1. Set Battle d10 and Move d6. ✓
+2. Verify Harm Max = 16. ✓
+3. Verify Weariness base = 6. ✓
+4. Set Communicate d12 and Think d4. ✓
+5. Verify Composure base = 4. ✓
+6. Set Weariness Modifier to +2 and verify Weariness increases by 2. ✓
+7. Set Composure Modifier to +1 and verify Composure increases by 1. ✓
+8. Set Harm Modifier to +3 and verify Harm increases by 1.
 
 ### D. Weariness/Composure Downgrade and Defeat
 
