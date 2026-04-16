@@ -1,0 +1,337 @@
+<div class="sheet-root">
+  <input type="hidden" name="attr_sheet_version" value="0.1.0" />
+  <input type="hidden" name="attr_defaults_seeded" value="0" />
+
+  <header class="sheet-header">
+    <h1>BEATsystem v1 (Roll20)</h1>
+    <p>Stage 3 UI: bottom-up composition (Origin to Details).</p>
+  </header>
+
+  <main class="sheet-flow">
+    <!-- Bottom-up sequence in markup: Origin -> Details -->
+    <section class="sheet-card">
+      <h2>Origin</h2>
+      <label>
+        <span>Origin</span>
+        <textarea name="attr_origin" placeholder="Where do you come from?"></textarea>
+      </label>
+    </section>
+
+    <section class="sheet-card">
+      <h2>Age</h2>
+      <label>
+        <span>Age</span>
+        <input type="number" name="attr_age" min="0" value="0" />
+      </label>
+    </section>
+
+    <section class="sheet-card">
+      <h2>Foundations</h2>
+      <div class="sheet-foundation-table">
+        <div class="sheet-foundation-head">Foundation</div>
+        <div class="sheet-foundation-head">Starting</div>
+        <div class="sheet-foundation-head">Current</div>
+        <div class="sheet-foundation-head">Wear/Comp</div>
+
+        <div class="sheet-foundation-name">Battle</div>
+        <select name="attr_battle_start">
+          <option value="4" selected>d4</option>
+          <option value="6">d6</option>
+          <option value="8">d8</option>
+          <option value="10">d10</option>
+          <option value="12">d12</option>
+          <option value="20">d20</option>
+        </select>
+        <select name="attr_battle">
+          <option value="4" selected>d4</option>
+          <option value="6">d6</option>
+          <option value="8">d8</option>
+          <option value="10">d10</option>
+          <option value="12">d12</option>
+          <option value="20">d20</option>
+        </select>
+        <button type="action" name="act_decrease_battle">Downgrade</button>
+
+        <div class="sheet-foundation-name">Move</div>
+        <select name="attr_move_start">
+          <option value="4" selected>d4</option>
+          <option value="6">d6</option>
+          <option value="8">d8</option>
+          <option value="10">d10</option>
+          <option value="12">d12</option>
+          <option value="20">d20</option>
+        </select>
+        <select name="attr_move">
+          <option value="4" selected>d4</option>
+          <option value="6">d6</option>
+          <option value="8">d8</option>
+          <option value="10">d10</option>
+          <option value="12">d12</option>
+          <option value="20">d20</option>
+        </select>
+        <button type="action" name="act_decrease_move">Downgrade</button>
+
+        <div class="sheet-foundation-name">Communicate</div>
+        <select name="attr_communicate_start">
+          <option value="4" selected>d4</option>
+          <option value="6">d6</option>
+          <option value="8">d8</option>
+          <option value="10">d10</option>
+          <option value="12">d12</option>
+          <option value="20">d20</option>
+        </select>
+        <select name="attr_communicate">
+          <option value="4" selected>d4</option>
+          <option value="6">d6</option>
+          <option value="8">d8</option>
+          <option value="10">d10</option>
+          <option value="12">d12</option>
+          <option value="20">d20</option>
+        </select>
+        <button type="action" name="act_decrease_communicate">Downgrade</button>
+
+        <div class="sheet-foundation-name">Think</div>
+        <select name="attr_think_start">
+          <option value="4" selected>d4</option>
+          <option value="6">d6</option>
+          <option value="8">d8</option>
+          <option value="10">d10</option>
+          <option value="12">d12</option>
+          <option value="20">d20</option>
+        </select>
+        <select name="attr_think">
+          <option value="4" selected>d4</option>
+          <option value="6">d6</option>
+          <option value="8">d8</option>
+          <option value="10">d10</option>
+          <option value="12">d12</option>
+          <option value="20">d20</option>
+        </select>
+        <button type="action" name="act_decrease_think">Downgrade</button>
+      </div>
+
+      <div class="sheet-grid sheet-grid-2">
+        <label>
+          <span>Foundations At d4</span>
+          <input type="number" name="attr_foundation_d4_count" value="0" readonly />
+        </label>
+        <label>
+          <span>Defeated (2+ Foundations At d4)</span>
+          <select name="attr_defeated" disabled>
+            <option value="0" selected>No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="sheet-roll-tools">
+        <h3>Action Roll Assembly</h3>
+        <div class="sheet-grid sheet-grid-2">
+          <label class="sheet-inline-check">
+            <input type="checkbox" name="attr_roll_use_advantage" value="1" />
+            <span>Relevant Advantage (+1 pip)</span>
+          </label>
+          <label class="sheet-inline-check">
+            <input type="checkbox" name="attr_roll_use_motivation" value="1" />
+            <span>Relevant Motivation (+1 pip)</span>
+          </label>
+          <label>
+            <span>Relevant Resources (pip dice)</span>
+            <input type="number" name="attr_roll_resource_pip_dice" value="0" min="0" />
+          </label>
+          <label>
+            <span>Bonus Pip Dice (other sources)</span>
+            <input type="number" name="attr_roll_bonus_pip_dice" value="0" min="0" />
+          </label>
+          <label class="sheet-inline-check">
+            <input type="checkbox" name="attr_roll_use_limitation" value="1" />
+            <span>Relevant Limitation (-1 pip)</span>
+          </label>
+          <label>
+            <span>Total Pip Dice</span>
+            <input type="number" name="attr_pip_pool" value="0" readonly />
+          </label>
+        </div>
+
+        <div class="sheet-button-row">
+          <button
+            type="roll"
+            name="roll_battle_action"
+            value="&{template:default} {{name=Battle Action}} {{Foundation=d@{battle} (exploding)}} {{Roll=[[1d@{battle}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Rules=Ignore all dice showing 1 when reading outcome. Doubles generate experience. Count each 1 as Composure or Weariness consequence. Pip dice showing 4+ may be spent after roll.}}"
+          >
+            Roll Battle
+          </button>
+          <button
+            type="roll"
+            name="roll_move_action"
+            value="&{template:default} {{name=Move Action}} {{Foundation=d@{move} (exploding)}} {{Roll=[[1d@{move}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Rules=Ignore all dice showing 1 when reading outcome. Doubles generate experience. Count each 1 as Composure or Weariness consequence. Pip dice showing 4+ may be spent after roll.}}"
+          >
+            Roll Move
+          </button>
+          <button
+            type="roll"
+            name="roll_communicate_action"
+            value="&{template:default} {{name=Communicate Action}} {{Foundation=d@{communicate} (exploding)}} {{Roll=[[1d@{communicate}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Rules=Ignore all dice showing 1 when reading outcome. Doubles generate experience. Count each 1 as Composure or Weariness consequence. Pip dice showing 4+ may be spent after roll.}}"
+          >
+            Roll Communicate
+          </button>
+          <button
+            type="roll"
+            name="roll_think_action"
+            value="&{template:default} {{name=Think Action}} {{Foundation=d@{think} (exploding)}} {{Roll=[[1d@{think}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Rules=Ignore all dice showing 1 when reading outcome. Doubles generate experience. Count each 1 as Composure or Weariness consequence. Pip dice showing 4+ may be spent after roll.}}"
+          >
+            Roll Think
+          </button>
+        </div>
+
+        <div class="sheet-button-row">
+          <button
+            type="roll"
+            name="roll_harm_check"
+            value="&{template:default} {{name=Harm Check (Optional)}} {{Foundation=d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}} (exploding)}} {{Roll=[[1d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Reference=Harm Max @{harm_max}}} {{Rules=Optional direct check. Ignore all dice showing 1 when reading outcome. Doubles generate experience.}}"
+          >
+            Optional Harm Check
+          </button>
+          <button
+            type="roll"
+            name="roll_weariness_check"
+            value="&{template:default} {{name=Weariness Check (Optional)}} {{Foundation=d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}} (exploding)}} {{Roll=[[1d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Reference=Weariness @{weariness}}} {{Rules=Optional direct check. Ignore all dice showing 1 when reading outcome. Doubles generate experience.}}"
+          >
+            Optional Weariness Check
+          </button>
+          <button
+            type="roll"
+            name="roll_composure_check"
+            value="&{template:default} {{name=Composure Check (Optional)}} {{Foundation=d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}} (exploding)}} {{Roll=[[1d?{Foundation|Battle,@{battle}|Move,@{move}|Communicate,@{communicate}|Think,@{think}}! + @{pip_pool}d6]]}} {{Pip Dice=[[@{pip_pool}]]}} {{Reference=Composure @{composure}}} {{Rules=Optional direct check. Ignore all dice showing 1 when reading outcome. Doubles generate experience.}}"
+          >
+            Optional Composure Check
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet-card">
+      <h2>Advantages</h2>
+      <fieldset class="repeating_advantages">
+        <label>
+          <span>Advantage</span>
+          <input type="text" name="attr_title" />
+        </label>
+        <label>
+          <span>Notes</span>
+          <textarea name="attr_notes"></textarea>
+        </label>
+      </fieldset>
+    </section>
+
+    <section class="sheet-card">
+      <h2>Motivations</h2>
+      <fieldset class="repeating_motivations">
+        <label>
+          <span>Motivation</span>
+          <input type="text" name="attr_title" />
+        </label>
+        <label>
+          <span>Notes</span>
+          <textarea name="attr_notes"></textarea>
+        </label>
+      </fieldset>
+    </section>
+
+    <section class="sheet-card">
+      <h2>General Resources</h2>
+      <div class="sheet-grid sheet-grid-3">
+        <label>
+          <span>Resource 1</span>
+          <input type="number" name="attr_general_resource_1" value="0" />
+        </label>
+        <label>
+          <span>Resource 2</span>
+          <input type="number" name="attr_general_resource_2" value="0" />
+        </label>
+        <label>
+          <span>Resource 3</span>
+          <input type="number" name="attr_general_resource_3" value="0" />
+        </label>
+      </div>
+      <label class="sheet-bonus-readout">
+        <span>Shared Foundation Bonus</span>
+        <input type="number" name="attr_general_resource_bonus" value="2" readonly />
+      </label>
+    </section>
+
+    <section class="sheet-card">
+      <h2>Techniques</h2>
+      <fieldset class="repeating_techniques">
+        <label>
+          <span>Technique</span>
+          <input type="text" name="attr_title" />
+        </label>
+        <label>
+          <span>Notes</span>
+          <textarea name="attr_notes"></textarea>
+        </label>
+      </fieldset>
+    </section>
+
+    <section class="sheet-card">
+      <h2>Limitations</h2>
+      <fieldset class="repeating_limitations">
+        <label>
+          <span>Limitation</span>
+          <input type="text" name="attr_title" />
+        </label>
+        <label>
+          <span>Notes</span>
+          <textarea name="attr_notes"></textarea>
+        </label>
+      </fieldset>
+    </section>
+
+    <section class="sheet-card">
+      <h2>Derived Stats</h2>
+      <div class="sheet-grid sheet-grid-3">
+        <label>
+          <span>Harm Max</span>
+          <input type="number" name="attr_harm_max" value="0" readonly />
+        </label>
+        <label>
+          <span>Weariness</span>
+          <input type="number" name="attr_weariness" value="0" readonly />
+        </label>
+        <label>
+          <span>Composure</span>
+          <input type="number" name="attr_composure" value="0" readonly />
+        </label>
+      </div>
+      <div class="sheet-grid sheet-grid-2">
+        <label>
+          <span>Weariness Modifier</span>
+          <input type="number" name="attr_weariness_mod" value="0" />
+        </label>
+        <label>
+          <span>Composure Modifier</span>
+          <input type="number" name="attr_composure_mod" value="0" />
+        </label>
+      </div>
+    </section>
+
+    <section class="sheet-card">
+      <h2>Details</h2>
+      <div class="sheet-grid sheet-grid-2">
+        <label>
+          <span>Name</span>
+          <input type="text" name="attr_details_name" />
+        </label>
+        <label>
+          <span>Build</span>
+          <input type="text" name="attr_details_build" />
+        </label>
+      </div>
+      <label>
+        <span>Features</span>
+        <textarea name="attr_details_features" placeholder="Distinctive features, tells, and style."></textarea>
+      </label>
+    </section>
+  </main>
+</div>

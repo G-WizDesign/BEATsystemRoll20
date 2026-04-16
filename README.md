@@ -5,7 +5,12 @@ This repository contains the plan and implementation work for a Roll20 character
 ## Current Status
 
 - Planning complete in plan.md
-- Roll20 sheet implementation pending
+- Phase 1 scaffold complete in roll20-sheet/
+- Phase 2 data model and attribute contract complete
+- Phase 3 bottom-up UI composition complete
+- Phase 4 roll integration complete
+- Phase 5 validation documentation complete
+- Static wiring checks complete; Roll20 sandbox validation pending
 
 ## Planned Scope (v1)
 

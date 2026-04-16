@@ -16,27 +16,46 @@ Build a new Roll20 character sheet in a dedicated folder, using BEATsystem termi
 11. Composure = lower of Communicate/Think die sizes.
 12. Add technique modifier hooks for Weariness and Composure as optional additive attributes (default 0), applied after base derivation.
 13. Add auto-calculated +2 bonus for General Resources based on highest Foundation. Implement as one derived resource bonus attribute used by all three general resources unless you later split by resource type.
-14. Phase 3 - Bottom-up UI composition (Origin to Details)
-15. Build section order from bottom to top exactly as requested:
-16. Origin (single field)
-17. Age (single field)
-18. Foundations block (Battle, Move, Communicate, Think die selectors d4 to d20)
-19. Advantages (repeating section, start with 4 rows)
-20. Motivations (repeating section, start with 3 rows)
-21. General Resources (3 base fields + auto +2 highest-foundation bonus display)
-22. Techniques (repeating section, start with 2 rows)
-23. Limitation (repeating section or fixed single-entry section; recommended repeating for future growth)
-24. Derived stats block (Harm, Weariness, Composure with read-only derived outputs and optional modifiers)
-25. Details block at top (Name, Build, Features)
+14. Track both Starting and Current Foundation values in sheet attributes/UI so downgrades are visible across play.
+15. Apply Weariness/Composure downgrade rule in workflow support:
+16. When Weariness maxes: downgrade Battle or Move.
+17. When Composure maxes: downgrade Communicate or Think.
+18. Keep downgrade actions bounded at d4 minimum.
+19. Auto-calculate defeated state when two or more Current Foundations are at d4.
+20. Phase 3 - Bottom-up UI composition (Origin to Details)
+21. Build section order from bottom to top exactly as requested:
+22. Origin (single field)
+23. Age (single field)
+24. Foundations block (Battle, Move, Communicate, Think die selectors d4 to d20)
+25. Advantages (repeating section, start with 4 rows)
+26. Motivations (repeating section, start with 3 rows)
+27. General Resources (3 base fields + auto +2 highest-foundation bonus display)
+28. Techniques (repeating section, start with 2 rows)
+29. Limitation (repeating section or fixed single-entry section; recommended repeating for future growth)
+30. Derived stats block (Harm, Weariness, Composure with read-only derived outputs and optional modifiers)
+31. Details block at top (Name, Build, Features)
 26. Phase 4 - Roll integration and templates
 27. Add roll buttons for each foundation and common checks so the selected die and relevant bonuses post to Roll20 chat.
 28. Implement one reusable roll template for consistent output and to show doubles/ones reminders as static guidance text (full doubles detection automation in Roll20 chat is optional and can be deferred if complexity is high).
 29. Add dedicated roll buttons for Harm, Weariness, and Composure checks only if your table uses direct checks; otherwise leave them display-only in v1.
-30. Phase 5 - Validation and documentation
-31. Add a Roll20 setup guide covering upload order, where to paste HTML/CSS/JS/translation content, and a quick checklist for character creation in the new bottom-up flow.
-32. Validate sheet-worker recalculation triggers for all dependency changes (foundations, technique modifiers).
-33. Validate repeating-section creation flow for default counts and add-more behavior.
-34. Validate roll buttons and macros in Roll20 sandbox game.
+30. Roll assembly model for pip dice:
+31. Relevant Advantage contributes +1 pip die.
+32. Relevant Motivation contributes +1 pip die.
+33. Relevant Resources contribute variable pip dice (numeric input per action context).
+34. Relevant Limitation subtracts 1 pip die.
+35. Include explicit bonus pip dice input for situational or external sources.
+36. Compute final pip pool as max(0, advantage + motivation + resources + bonus - limitation).
+37. Foundation roll must use exploding die behavior in Roll20 expression.
+38. Include outcome guidance text in chat template aligned with digital roller:
+39. Ignore 1s when reading total.
+40. Doubles generate experience.
+41. Count rolled 1s as Composure/Weariness consequences.
+42. Pip dice showing 4+ may be spent after roll.
+43. Phase 5 - Validation and documentation
+44. Add a Roll20 setup guide covering upload order, where to paste HTML/CSS/JS/translation content, and a quick checklist for character creation in the new bottom-up flow.
+45. Validate sheet-worker recalculation triggers for all dependency changes (foundations, technique modifiers).
+46. Validate repeating-section creation flow for default counts and add-more behavior.
+47. Validate roll buttons and macros in Roll20 sandbox game.
 
 **Relevant files**
 - c:/Users/garyj/OneDrive/Documents/BeatSystem/script.js - Reuse behavioral patterns from DiceRoller event/recalculation flow, especially selectPolyhedral, updatePipDiceDisplay, recalculateTotal, updateDoublesCount, and updateOnesCount.

@@ -1,0 +1,14 @@
+{
+  "sheet_title": "BEATsystem v1",
+  "phase1_ready": "Phase 1 scaffold is ready",
+  "origin": "Origin",
+  "age": "Age",
+  "battle": "Battle",
+  "move": "Move",
+  "communicate": "Communicate",
+  "think": "Think",
+  "harm_max": "Harm Max",
+  "weariness": "Weariness",
+  "composure": "Composure",
+  "general_resource_bonus": "General Resources Bonus"
+}
